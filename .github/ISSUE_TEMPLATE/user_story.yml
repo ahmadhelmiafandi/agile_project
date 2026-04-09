@@ -1,0 +1,25 @@
+name: User Story
+description: Template for creating high-quality agile user stories
+title: "User Story: "
+labels: ["Product Backlog"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## User Story
+        **As a** [user role: Student/Admin/Visitor]
+        **I need** [specific functionality]
+        **So that** [the business value or goal]
+
+        ## Acceptance Criteria
+        **Given** [pre-condition or context]
+        **When** [action performed by the user]
+        **Then** [expected outcome/behavior of the system]
+
+        ## Technical Implementation Notes
+        - *Brief details on backend/database needs (e.g., Prisma schema, Express routes)*
+
+        ## Estimation & Planning
+        - **Story Points:** [1, 2, 3, 5, 8, 13]
+        - **Priority:** [High, Medium, Low]
+        - **Sprint:** [Sprint 1, Sprint 2]

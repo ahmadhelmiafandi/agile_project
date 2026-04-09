@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Final Kanban Board | Campus Barter System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0f172a;
+            --surface: #1e293b;
+            --surface-2: #334155;
+            --primary: #6366f1;
+            --secondary: #a855f7;
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --debt: #ec4899;
+            --text: #f8fafc;
+            --text-dim: #94a3b8;
+            --radius: 12px;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header-content {
+            width: 100%;
+            max-width: 1500px;
+            margin: 0 auto 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            padding: 0 10px;
+        }
+
+        h1 {
+            font-size: 1.75rem;
+            margin: 0;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .project-meta {
+            text-align: right;
+            color: var(--text-dim);
+        }
+
+        .board {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            width: 100%;
+            max-width: 1500px;
+            margin: 0 auto;
+            flex-grow: 1;
+        }
+
+        .column {
+            background: rgba(30, 41, 59, 0.4);
+            border-radius: 20px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            height: 100%;
+        }
+
+        .column-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .column-title .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 8px;
+            display: inline-block;
+        }
+
+        .cards-container {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .card {
+            background: var(--surface);
+            border-radius: var(--radius);
+            padding: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: var(--shadow);
+            transition: all 0.2s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card:last-child { margin-bottom: 0; }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary);
+            background: var(--surface-2);
+        }
+
+        .card-labels {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .label {
+            font-size: 0.7rem;
+            font-weight: 800;
+            padding: 4px 8px;
+            border-radius: 6px;
+            text-transform: uppercase;
+        }
+
+        .label-sprint { background: rgba(99, 102, 241, 0.2); color: #818cf8; }
+        .label-backlog { background: rgba(148, 163, 184, 0.2); color: #94a3b8; }
+        .label-debt { background: rgba(236, 72, 153, 0.2); color: #f472b6; }
+
+        .card h3 {
+            margin: 0 0 16px;
+            font-size: 1.1rem;
+            line-height: 1.4;
+            color: var(--text);
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .points {
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            font-weight: 600;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+
+        .user-avatar {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            border: 2px solid var(--bg);
+        }
+
+        /* Column Specific Colors */
+        .col-todo .dot { background: var(--text-dim); }
+        .col-progress .dot { background: var(--warning); }
+        .col-review .dot { background: var(--primary); }
+        .col-done .dot { background: var(--success); }
+
+    </style>
+</head>
+<body>
+    <div class="header-content">
+        <div>
+            <h1>Campus Barter System</h1>
+            <p>Agile Final Project Dashboard • Sprint 1</p>
+        </div>
+        <div class="project-meta">
+            <div><strong>Status:</strong> Sprint Active</div>
+            <div><strong>Progress:</strong> 21 / 29 Points</div>
+        </div>
+    </div>
+
+    <div class="board">
+        <!-- PRODUCT BACKLOG -->
+        <div class="column col-todo">
+            <div class="column-title">
+                <span><div class="dot"></div> Product Backlog</span>
+                <small>2 Items</small>
+            </div>
+            <div class="cards-container">
+                <div class="card">
+                    <div class="card-labels">
+                        <span class="label label-backlog">Backlog</span>
+                    </div>
+                    <h3>Category Taxonomy & Data Structure</h3>
+                    <div class="card-footer">
+                        <span class="points">2 Pts</span>
+                        <div class="user-avatar">AT</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-labels">
+                        <span class="label label-backlog">Backlog</span>
+                    </div>
+                    <h3>Trade History Dashboard for Users</h3>
+                    <div class="card-footer">
+                        <span class="points">8 Pts</span>
+                        <div class="user-avatar">AT</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SPRINT BACKLOG / IN PROGRESS -->
+        <div class="column col-progress">
+            <div class="column-title">
+                <span><div class="dot"></div> In Progress</span>
+                <small>2 Items</small>
+            </div>
+            <div class="cards-container">
+                <div class="card">
+                    <div class="card-labels">
+                        <span class="label label-sprint">Sprint 1</span>
+                    </div>
+                    <h3>Automated Notifications (Email + In-App)</h3>
+                    <div class="card-footer">
+                        <span class="points">5 Pts</span>
+                        <div class="user-avatar">AT</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-labels">
+                        <span class="label label-sprint">Sprint 1</span>
+                        <span class="label label-debt">Debt</span>
+                    </div>
+                    <h3>Fraud Detection: Initial flagging logic</h3>
+                    <div class="card-footer">
+                        <span class="points">8 Pts</span>
+                        <div class="user-avatar">AT</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- REVIEW / QA -->
+        <div class="column col-review">
+            <div class="column-title">
+                <span><div class="dot"></div> Review / QA</span>
+                <small>1 Item</small>
+            </div>
+            <div class="cards-container">
+                <div class="card">
+                    <div class="card-labels">
+                        <span class="label label-sprint">Sprint 1</span>
+                    </div>
+                    <h3>Advanced Search & Keyword Filtering</h3>
+                    <div class="card-footer">
+                        <span class="points">4 Pts</span>
+                        <div class="user-avatar">AT</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DONE -->
+        <div class="column col-done">
+            <div class="column-title">
+                <span><div class="dot"></div> Done</span>
+                <small>2 Items</small>
+            </div>
+            <div class="cards-container">
+                <div class="card">
+                    <div class="card-labels">
+                        <span class="label label-sprint">Sprint 1</span>
+                    </div>
+                    <h3>Student Registration with ID Verification</h3>
+                    <div class="card-footer">
+                        <span class="points">8 Pts</span>
+                        <div class="user-avatar">AT</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-labels">
+                        <span class="label label-sprint">Sprint 1</span>
+                    </div>
+                    <h3>Item Listing Module & Gallery View</h3>
+                    <div class="card-footer">
+                        <span class="points">7 Pts</span>
+                        <div class="user-avatar">AT</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
