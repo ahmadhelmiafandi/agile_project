@@ -1,4 +1,4 @@
-# Campus Barter System - Agile Backlog
+# CampusTrade - Agile Backlog
 
 ## Project Overview
 The Campus Barter System is a full-stack web application designed for university students to trade essentials (textbooks, electronics, furniture) safely without cash transactions.
